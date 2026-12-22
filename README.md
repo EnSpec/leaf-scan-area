@@ -49,12 +49,18 @@ needs `ipywidgets` and writes its CSV files (`confirmed_leaf_areas_small2024.csv
 
 ## Provenance and credit
 
-- The original method and code: Ting Zheng (University of Wisconsin-Madison, Townsend laboratory).
+- The original method and code: Ting Zheng (University of Wisconsin-Madison, Townsend laboratory), lead author.
 - Interactive inspector and the BioSCape processing: Henry Frye. The inspector was written from the original
   with the help of an AI coding assistant (Microsoft Copilot); all code was run and checked by H. Frye.
 - Used for the leaf areas in the BioSCape foliar trait deposit (ORNL DAAC; DOI to be added).
 
+## Tutorial
+
+`tutorials/01_leaf_area_from_bioscape_scans.md` walks through the BioSCape leaf scans (images and scan table from
+the foliar-trait deposit): locating a scan, viewing it beside its mask, and recomputing areas to compare with the
+deposited values. `tutorials/leaf_area_batch.py` is the non-interactive version of the inspector's calculation.
+
 ## Citation and license
 
-Cite this repository by its Zenodo DOI (to be added; see `CITATION.cff`). The license has not been chosen yet:
-it needs the agreement of the original author before the repository is made public.
+MIT license (see `LICENSE`). Cite this repository by its Zenodo DOI (to be added; see `CITATION.cff`). The citation
+lists Ting Zheng first, as the author of the original method and code, then Henry Frye.
