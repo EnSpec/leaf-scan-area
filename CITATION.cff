@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "leaf-scan-area: leaf area from flatbed scans of fresh leaves"
+type: software
+authors:
+  - family-names: Zheng
+    given-names: Ting
+    affiliation: "University of Wisconsin-Madison"
+  - family-names: Frye
+    given-names: Henry
+    orcid: "https://orcid.org/0000-0002-2066-5742"
+    affiliation: "University of Wisconsin-Madison"
+repository-code: "https://github.com/EnSpec/leaf-scan-area"   # to be created
+# doi: to be added by Zenodo
+# license: to be chosen
