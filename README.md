@@ -1,5 +1,7 @@
 # leaf-scan-area
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578080.svg)](https://doi.org/10.5281/zenodo.25578080)
+
 Leaf area from flatbed-scanner images of fresh leaves laid on a red background. The area is the number of
 "leaf" pixels converted to cm² with the scan's recorded resolution (DPI).
 
@@ -68,5 +70,5 @@ deposited values. `tutorials/leaf_area_batch.py` is the non-interactive version 
 
 ## Citation and license
 
-MIT license (see `LICENSE`). Cite this repository by its Zenodo DOI (to be added; see `CITATION.cff`). The citation
+MIT license (see `LICENSE`). Cite this repository by its Zenodo DOI, [10.5281/zenodo.25578080](https://doi.org/10.5281/zenodo.25578080) (see `CITATION.cff`). The citation
 lists Ting Zheng first, as the author of the original method and code, then Henry Frye.
