@@ -13,4 +13,4 @@ authors:
     affiliation: "University of Wisconsin-Madison"
 repository-code: "https://github.com/EnSpec/leaf-scan-area"
 license: MIT
-# doi: to be added by Zenodo when the first release is made
+doi: "10.5281/zenodo.25578079"
