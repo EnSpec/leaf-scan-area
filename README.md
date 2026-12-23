@@ -47,6 +47,12 @@ Open a notebook, point the path in the last code cell at a folder of `.jpg` scan
 needs `ipywidgets` and writes its CSV files (`confirmed_leaf_areas_small2024.csv` and
 `skipped_images_small2024.csv`, names set in the notebook) to the working directory.
 
+The inspector's sliders and buttons need ipywidgets 8 or newer (`requirements.txt` pins this). If the notebook shows
+"Loading widget..." instead of the controls, the widget packages in the environment that runs JupyterLab are older
+than the ones in the kernel's environment: upgrade them in the environment that launches JupyterLab
+(`pip install -U "ipywidgets>=8" "jupyterlab_widgets>=3"`), restart JupyterLab, hard-refresh the browser tab and
+restart the kernel. To save the binary masks, set `mask_dir` in the last cell; leave it as `None` to skip them.
+
 ## Provenance and credit
 
 - The original method and code: Ting Zheng (University of Wisconsin-Madison, Townsend laboratory), lead author.
