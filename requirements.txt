@@ -3,6 +3,6 @@ pandas
 pillow
 matplotlib
 scipy
-ipywidgets
+ipywidgets>=8
 ipython
 jupyterlab

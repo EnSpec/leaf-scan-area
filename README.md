@@ -30,7 +30,7 @@ edge); the original does not crop unless asked to.
 - Leaves with strong red pigmentation do not contrast with the background. These scans were skipped in the
   inspector and measured by hand in ImageJ.
 - Thresholds are set by eye, so the result depends on the person running it.
-- The inspector does not save the binary masks (only the areas and a list of skipped images); the original does.
+- The version of the inspector used for the BioSCape areas did not save the binary masks (only the areas and a list of skipped images); that version is commit `1353696`, the initial import. The current inspector can save them: pass `mask_dir` to `inspect_images_with_sliders()` and each confirmed scan's mask is written there as a PNG, and the thresholds used are added to the results CSV. The original saves masks as JPG.
 - The original script lists scans with `glob('*[!mask].jpg')`. That is a character class, not "does not end in
   mask": it skips any file whose name ends in a lowercase `m`, `a`, `s` or `k` before `.jpg`. The code is kept as
   written; use the inspector, or fix the pattern, if your file names can end in those letters.
@@ -46,6 +46,12 @@ jupyter lab
 Open a notebook, point the path in the last code cell at a folder of `.jpg` scans, and run it. The inspector
 needs `ipywidgets` and writes its CSV files (`confirmed_leaf_areas_small2024.csv` and
 `skipped_images_small2024.csv`, names set in the notebook) to the working directory.
+
+The inspector's sliders and buttons need ipywidgets 8 or newer (`requirements.txt` pins this). If the notebook shows
+"Loading widget..." instead of the controls, the widget packages in the environment that runs JupyterLab are older
+than the ones in the kernel's environment: upgrade them in the environment that launches JupyterLab
+(`pip install -U "ipywidgets>=8" "jupyterlab_widgets>=3"`), restart JupyterLab, hard-refresh the browser tab and
+restart the kernel. To save the binary masks, set `mask_dir` in the last cell; leave it as `None` to skip them.
 
 ## Provenance and credit
 

@@ -70,6 +70,8 @@ python tutorials/leaf_area_batch.py bioscape_capetraits_leaf_scans \
        bioscape_capetraits_foliar_leaf_scan_table_V1.csv 20 check.csv
 ```
 
+Add a folder name as a fifth argument (`... 20 check.csv my_masks`) to also save each scan's binary mask there as a PNG.
+
 This recomputes 20 random threshold-tool scans with the default thresholds. On the draft deposit the median ratio to
 the deposited area was 0.96, and 11 of 20 scans agreed within 5% (the rest differ by up to 22%). That is expected:
 in the BioSCape processing the thresholds were set by eye for each image with the interactive inspector
