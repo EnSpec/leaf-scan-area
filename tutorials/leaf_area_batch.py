@@ -1,7 +1,10 @@
 """Leaf area from flatbed scans, no widgets: the same calculation as notebooks/leaf_area_inspector.ipynb
 with fixed thresholds. Used by the tutorial to compare against the areas in the BioSCape deposit.
 
-    python tutorials/leaf_area_batch.py SCAN_DIR SCAN_TABLE.csv [n_scans] [OUT.csv]
+    python tutorials/leaf_area_batch.py SCAN_DIR SCAN_TABLE.csv [n_scans] [OUT.csv] [MASK_DIR]
+
+If MASK_DIR is given, the binary mask of each scan is saved there as <scan name>_mask.png (255 = leaf, 0 = background;
+the mask is of the cropped image, the pixels the area was counted on).
 """
 import sys
 import numpy as np
@@ -35,9 +38,18 @@ if __name__ == "__main__":
     scan_dir, table = Path(sys.argv[1]), pd.read_csv(sys.argv[2])
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
     out = sys.argv[4] if len(sys.argv) > 4 else "leaf_area_check.csv"
+    mask_dir = Path(sys.argv[5]) if len(sys.argv) > 5 else None
+    if mask_dir is not None:
+        mask_dir.mkdir(parents=True, exist_ok=True)
     t = table[(table.file_kind == "raw_scan") & table.measured_area_cm2.notna()
               & table.area_method.str.startswith("threshold_tool")].sample(n, random_state=1)
-    t["area_this_run_cm2"] = [leaf_area(scan_dir / f)[0] for f in t.file_name]
+    areas = []
+    for f in t.file_name:
+        area, mask = leaf_area(scan_dir / f)
+        areas.append(area)
+        if mask_dir is not None:
+            Image.fromarray(mask.astype(np.uint8) * 255).save(mask_dir / (Path(f).stem + "_mask.png"))
+    t["area_this_run_cm2"] = areas
     t["ratio"] = t.area_this_run_cm2 / t.measured_area_cm2
     t[["file_name", "measured_area_cm2", "area_this_run_cm2", "ratio"]].to_csv(out, index=False)
     print(t[["file_name", "measured_area_cm2", "area_this_run_cm2", "ratio"]].round(3).to_string(index=False))
